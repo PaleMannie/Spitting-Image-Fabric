@@ -8,7 +8,6 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.state.LlamaSpitRenderState;
-import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
@@ -29,9 +28,10 @@ public class SpitRenderer extends EntityRenderer<SpitEntity, LlamaSpitRenderStat
 
             matrices.pushPose();
             matrices.translate(0.0F, 0.15F, 0.0F);
-            matrices.mulPose(Axis.YP.rotationDegrees(renderState.yRot - 90.0F));
-            matrices.mulPose(Axis.ZP.rotationDegrees(renderState.xRot));
-            queue.submitModel(this.model, renderState, matrices, this.model.renderType(TEXTURE), renderState.lightCoords, OverlayTexture.NO_OVERLAY, renderState.outlineColor, (ModelFeatureRenderer.CrumblingOverlay)null);
+            matrices.rotateDegrees(Axis.YP, renderState.yRot - 90.0F);
+            matrices.rotateDegrees(Axis.ZP, renderState.xRot);
+            queue.submitModel(this.model, renderState, matrices, TEXTURE, renderState.lightCoords,
+                    OverlayTexture.NO_OVERLAY, renderState.outlineColor);
             matrices.popPose();
 
         }
@@ -42,7 +42,8 @@ public class SpitRenderer extends EntityRenderer<SpitEntity, LlamaSpitRenderStat
         return new LlamaSpitRenderState();
     }
 
-    public void updateRenderState(SpitEntity spitEntity, LlamaSpitRenderState spitEntityRenderState, float f) {
+    @Override
+    public void extractRenderState(SpitEntity spitEntity, LlamaSpitRenderState spitEntityRenderState, float f) {
 
         super.extractRenderState(spitEntity, spitEntityRenderState, f);
         spitEntityRenderState.xRot = spitEntity.getXRot(f);

@@ -9,7 +9,6 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.LivingEntity;
-import org.lwjgl.glfw.GLFW;
 import com.mojang.blaze3d.platform.InputConstants;
 import java.util.HashMap;
 import java.util.Map;
@@ -46,8 +45,8 @@ public class KeyInputHandler {
     }
 
     public static void register(){
-        spitKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(KEY_SPIT, InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_COMMA, new KeyMapping.Category(Identifier.parse(KEY_CATEGORY_SPIT))));
+        spitKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(KEY_SPIT, InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_COMMA, new KeyMapping.Category(Identifier.parse(KEY_CATEGORY_SPIT))));
         registerKeyInputs();
     }
 }
